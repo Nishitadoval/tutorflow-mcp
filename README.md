@@ -5,6 +5,12 @@ students, session notes, homework, progress — as tools an AI agent (Claude
 Desktop, Cursor, Claude Code) can call directly. Instead of opening a
 dashboard to check "how is Aiden doing," you can just ask.
 
+The same data also has a human-facing side: the
+[tutorflow-dashboard](https://github.com/Nishitadoval/tutorflow-dashboard)
+Angular app, live at https://tutorflow-dashboard-vercel.vercel.app (demo data
+only; the free-tier backend sleeps when idle, so the first load can take up
+to a minute).
+
 ## Why this exists
 
 Tutors juggle student-specific context (what was covered, what's still
@@ -159,9 +165,12 @@ deploy to cover both the AI-agent path and the dashboard.
    `npm run start:http`.
 3. Set environment variables on the platform: `ANTHROPIC_API_KEY`,
    `MCP_AUTH_TOKEN` (generate a random string — this is your MCP endpoint's
-   password), `DASHBOARD_ORIGIN` (your deployed dashboard's exact URL, once
-   you have it — see the dashboard repo's README for the deploy-order
-   note), and optionally `DB_PATH`. `PORT` is usually set automatically by
+   password), `DASHBOARD_ORIGIN` (your deployed dashboard's URL, once you
+   have it — see the dashboard repo's README for the deploy-order note;
+   accepts a comma-separated list, e.g. a production domain plus a Vercel
+   preview URL. Trailing slashes and letter case are ignored. If the
+   browser shows a CORS `AllowOriginMismatch`, the service logs the exact
+   origin it blocked next to the allowlist), and optionally `DB_PATH`. `PORT` is usually set automatically by
    the platform.
 4. SQLite lives on local disk, and free tiers (including Render's) wipe it on
    every deploy and restart. The deployed server therefore creates its own

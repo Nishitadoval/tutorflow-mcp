@@ -7,6 +7,7 @@ import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/
 import { isInitializeRequest } from "@modelcontextprotocol/sdk/types.js";
 import { createTutorFlowServer } from "./createServer.js";
 import { createApiRouter } from "../api/router.js";
+import { dashboardCors } from "../api/cors.js";
 import { bootstrapDatabase } from "../db/bootstrap.js";
 
 /**
@@ -61,6 +62,7 @@ if (!DASHBOARD_ORIGIN) {
 }
 
 const app = express();
+app.set("trust proxy", 1); // one proxy hop (Render): rate limit per real client IP
 app.use(express.json());
 
 function checkAuth(req: express.Request, res: express.Response): boolean {
@@ -86,7 +88,7 @@ app.get("/", (_req, res) => {
       mcp: "POST/GET/DELETE /mcp — not a webpage; connect with an MCP client (see project README)",
       api: "GET/POST/PATCH/DELETE /api/* — REST API for the dashboard",
     },
-    source: "https://github.com/YOUR_USERNAME/tutorflow-mcp",
+    source: "https://github.com/Nishitadoval/tutorflow-mcp",
   });
 });
 
@@ -96,7 +98,7 @@ app.get("/health", (_req, res) => {
 
 // --- /api: REST routes for the dashboard, scoped CORS + rate limiting ---
 const apiRouter = express.Router();
-apiRouter.use(cors({ origin: DASHBOARD_ORIGIN ?? "*" }));
+apiRouter.use(dashboardCors());
 apiRouter.use(
   rateLimit({
     windowMs: 60_000,

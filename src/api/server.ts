@@ -1,6 +1,6 @@
 import "dotenv/config";
 import express from "express";
-import cors from "cors";
+import { dashboardCors } from "./cors.js";
 import rateLimit from "express-rate-limit";
 import { createApiRouter } from "./router.js";
 import { bootstrapDatabase } from "../db/bootstrap.js";
@@ -34,7 +34,7 @@ bootstrapDatabase({ seedIfEmpty: false });
 
 const app = express();
 app.use(express.json());
-app.use(cors({ origin: DASHBOARD_ORIGIN ?? "*" }));
+app.use(dashboardCors());
 app.use(
   rateLimit({
     windowMs: 60_000,
